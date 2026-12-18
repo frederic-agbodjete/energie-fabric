@@ -68,6 +68,6 @@ time.sleep(20)
 id_rapport = publier("Energie.Report", "reports", "Energie - Pilotage électrique régional")
 
 # Vérification : quelques mesures calculées par le modèle.
-print(fabric.evaluate_measure("sm_energie", ["Consommation (GWh)", "Production (GWh)", "Taux de couverture", "Pointe horaire (MW)"],
+print(fabric.evaluate_measure("sm_energie", ["Consommation (TWh)", "Production (TWh)", "Taux de couverture", "Pointe horaire (GW)"],
                               ["dim_date[annee]"], workspace=ws).to_string())
 print(f"Rapport : https://app.fabric.microsoft.com/groups/{ws}/reports/{id_rapport}")
