@@ -61,7 +61,14 @@ MESURES = {
          "    CALCULATE ( SUM ( fait_energie_heure[consommation_mwh] ) )\n) / 1000", "#,0.0", "Puissance"),
         ("Consommation N-1 (TWh)", "CALCULATE ( [Consommation (TWh)], SAMEPERIODLASTYEAR ( dim_date[date] ) )", "#,0.0", "Bilan"),
         ("Évolution vs N-1",
-         "VAR n1 = [Consommation N-1 (TWh)]\nRETURN IF ( HASONEVALUE ( dim_date[annee] ) && NOT ISBLANK ( n1 ), DIVIDE ( [Consommation (TWh)] - n1, n1 ) )",
+         "-- Une année choisie : comparaison à la même période un an plus tôt.\n"
+         "-- Aucune année choisie : dernière année complète comparée à la précédente.\n"
+         "IF (\n    HASONEVALUE ( dim_date[annee] ),\n"
+         "    VAR n1 = [Consommation N-1 (TWh)]\n    RETURN IF ( NOT ISBLANK ( n1 ), DIVIDE ( [Consommation (TWh)] - n1, n1 ) ),\n"
+         "    VAR ref = YEAR ( MAX ( fait_energie_heure[date] ) ) - 1\n"
+         "    VAR c = CALCULATE ( [Consommation (TWh)], dim_date[annee] = ref )\n"
+         "    VAR p = CALCULATE ( [Consommation (TWh)], dim_date[annee] = ref - 1 )\n"
+         "    RETURN DIVIDE ( c - p, p )\n)",
          "+0.0%;-0.0%;0.0%", "Bilan"),
         ("Dernière donnée", "MAX ( fait_energie_heure[date] )", "dd/mm/yyyy", "Qualité"),
     ],
@@ -233,7 +240,8 @@ class Page:
             self.add("actionButton", x0 + i * (bw + gap), 22, bw, 34, objects={
                 "icon": [{"properties": {"show": L(False)}}],
                 "text": [{"properties": {"show": L(True), "text": L(p.court), "fontColor": C(BG if actif else TXT),
-                                         "fontSize": L(9), "fontFamily": L("Segoe UI Semibold")}}],
+                                         "fontSize": L(9), "fontFamily": L("Segoe UI Semibold"),
+                                         "verticalAlignment": L("middle"), "horizontalAlignment": L("center")}}],
                 "fill": [{"properties": {"show": L(True), "fillColor": C(TEAL if actif else CARD), "transparency": L(0)}}],
                 "outline": [{"properties": {"show": L(True), "lineColor": C(TEAL if actif else LINE), "roundEdge": L(10)}}],
             }, container={"visualLink": [{"properties": {"show": L(True), "type": L("PageNavigation"),
@@ -274,7 +282,8 @@ def axes(legende=True):
 
 
 def serie(mesure_ref, couleur):
-    return [{"properties": {"fill": C(couleur)}, "selector": {"metadata": mesure_ref}}]
+    """Couleur d'une série : sans sélecteur (graphiques à une seule série) et ciblée sur la mesure (plusieurs séries)."""
+    return [{"properties": {"fill": C(couleur)}}, {"properties": {"fill": C(couleur)}, "selector": {"metadata": mesure_ref}}]
 
 
 def pages():
@@ -295,13 +304,13 @@ def pages():
     p1.slicers(std)
     p1.kpis(152, [(mes("Consommation (TWh)"), "Consommation (TWh)"), (mes("Production (TWh)"), "Production (TWh)"),
                   (mes("Taux de couverture"), "Taux de couverture"), (mes("Part renouvelable", P), "Part renouvelable"),
-                  (mes("Pointe horaire (GW)"), "Pointe horaire (GW)"), (mes("Évolution vs N-1"), "Consommation vs N-1")])
+                  (mes("Pointe horaire (GW)"), "Pointe horaire (GW)"), (mes("Évolution vs N-1"), "Consommation vs année précédente")])
     p1.add("lineChart", 20, 256, 820, 220, roles={"Category": [mois], "Y": [(mes("Consommation (TWh)"), "Consommation"),
                                                                             (mes("Production (TWh)"), "Production")]},
            titre="Consommation et production mensuelles (TWh)", sort=(mois, "Ascending"),
            objects={**axes(), "dataPoint": serie(f"{F}.Consommation (TWh)", TEAL) + serie(f"{F}.Production (TWh)", AMBER)})
     p1.add("donutChart", 852, 256, 408, 220, roles={"Category": [filiere], "Y": [(mes("Production filière (TWh)", P), "Production")]},
-           titre="Mix de production", objects={"legend": [{"properties": {"show": L(True), "position": L("Right")}}],
+           titre="Mix de production", objects={"legend": [{"properties": {"show": L(True), "position": L("Right"), "showTitle": L(False)}}],
                                                "labels": [{"properties": {"labelStyle": L("Percent of total")}}]})
     p1.add("clusteredBarChart", 20, 488, 620, 220, roles={"Category": [region], "Y": [(mes("Taux de couverture"), "Taux de couverture")]},
            titre="Taux de couverture par région (production / consommation)", sort=(mes("Taux de couverture"), "Descending"),

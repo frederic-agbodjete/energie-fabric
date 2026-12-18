@@ -47,8 +47,17 @@ table fait_energie_heure
 		lineageTag: 3eab398e-52cf-58e6-ab70-2902ae7ae009
 
 	measure 'Évolution vs N-1' =
-			VAR n1 = [Consommation N-1 (TWh)]
-			RETURN IF ( HASONEVALUE ( dim_date[annee] ) && NOT ISBLANK ( n1 ), DIVIDE ( [Consommation (TWh)] - n1, n1 ) )
+			-- Une année choisie : comparaison à la même période un an plus tôt.
+			-- Aucune année choisie : dernière année complète comparée à la précédente.
+			IF (
+			    HASONEVALUE ( dim_date[annee] ),
+			    VAR n1 = [Consommation N-1 (TWh)]
+			    RETURN IF ( NOT ISBLANK ( n1 ), DIVIDE ( [Consommation (TWh)] - n1, n1 ) ),
+			    VAR ref = YEAR ( MAX ( fait_energie_heure[date] ) ) - 1
+			    VAR c = CALCULATE ( [Consommation (TWh)], dim_date[annee] = ref )
+			    VAR p = CALCULATE ( [Consommation (TWh)], dim_date[annee] = ref - 1 )
+			    RETURN DIVIDE ( c - p, p )
+			)
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Bilan
 		lineageTag: da6f6fe1-9db6-5a5e-bab7-90cd01cc3051

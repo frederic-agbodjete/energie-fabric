@@ -28,7 +28,7 @@
               },
               "queryRef": "fait_energie_heure.Évolution vs N-1",
               "nativeQueryRef": "Évolution vs N-1",
-              "displayName": "Consommation vs N-1"
+              "displayName": "Consommation vs année précédente"
             }
           ]
         }
