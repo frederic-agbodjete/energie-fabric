@@ -1,0 +1,34 @@
+table dim_region
+	lineageTag: 38e59d8b-a747-554c-8f5a-d1bac25bc4f9
+
+	column code_region
+		dataType: int64
+		isHidden
+		lineageTag: 244ba39f-284d-569b-aae0-66c6947fce2e
+		summarizeBy: none
+		sourceColumn: code_region
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: f99716cd-be27-53be-b6fc-93d04dd8dc73
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column zone
+		dataType: string
+		lineageTag: 332f8344-c98a-5296-bef3-b3bbaf78ad07
+		summarizeBy: none
+		sourceColumn: zone
+
+		annotation SummarizationSetBy = User
+
+	partition dim_region = entity
+		mode: directLake
+		source
+			entityName: dim_region
+			schemaName: dbo
+			expressionSource: DatabaseQuery

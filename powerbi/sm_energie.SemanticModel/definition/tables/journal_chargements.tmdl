@@ -1,0 +1,52 @@
+table journal_chargements
+	lineageTag: fa5a299f-3f68-54dc-88e6-3a2f776ad856
+
+	column horodatage_utc
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9b81f369-cba1-5b8a-bb22-8f3667d0d5d3
+		summarizeBy: none
+		sourceColumn: horodatage_utc
+
+		annotation SummarizationSetBy = User
+
+	column etape
+		dataType: string
+		lineageTag: 2f9ee43d-45e3-5e4e-8a19-d2e14b078329
+		summarizeBy: none
+		sourceColumn: etape
+
+		annotation SummarizationSetBy = User
+
+	column objet
+		dataType: string
+		lineageTag: 314725a8-0f01-5981-989f-fdd5c4b32cf8
+		summarizeBy: none
+		sourceColumn: objet
+
+		annotation SummarizationSetBy = User
+
+	column lignes
+		dataType: int64
+		formatString: #,0
+		lineageTag: dfdd50ec-be45-529a-8b5e-ad9402d74432
+		summarizeBy: sum
+		sourceColumn: lignes
+
+		annotation SummarizationSetBy = User
+
+	column octets
+		dataType: int64
+		isHidden
+		lineageTag: ad7c242d-e092-51a3-b84a-e899b25641c6
+		summarizeBy: sum
+		sourceColumn: octets
+
+		annotation SummarizationSetBy = User
+
+	partition journal_chargements = entity
+		mode: directLake
+		source
+			entityName: journal_chargements
+			schemaName: dbo
+			expressionSource: DatabaseQuery

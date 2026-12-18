@@ -1,0 +1,43 @@
+table qualite_controles
+	lineageTag: a6e9ca18-5863-5eec-ae34-bcddf500b699
+
+	column controle
+		dataType: string
+		lineageTag: 2116256f-a350-5617-a686-9be8e8cd25e0
+		summarizeBy: none
+		sourceColumn: controle
+
+		annotation SummarizationSetBy = User
+
+	column valeur
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2596585e-ff6d-5c67-953b-7aab9233050f
+		summarizeBy: sum
+		sourceColumn: valeur
+
+		annotation SummarizationSetBy = User
+
+	column statut
+		dataType: string
+		lineageTag: 87ca6fde-2406-5ea7-8a76-4a19c4e49b91
+		summarizeBy: none
+		sourceColumn: statut
+
+		annotation SummarizationSetBy = User
+
+	column horodatage_utc
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: d7b1e8bf-7739-57e6-a781-b5689ad5f86a
+		summarizeBy: none
+		sourceColumn: horodatage_utc
+
+		annotation SummarizationSetBy = User
+
+	partition qualite_controles = entity
+		mode: directLake
+		source
+			entityName: qualite_controles
+			schemaName: dbo
+			expressionSource: DatabaseQuery

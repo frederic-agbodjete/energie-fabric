@@ -1,0 +1,53 @@
+table dim_filiere
+	lineageTag: 34d71ba3-74a1-549d-bc3a-061bdbff98e2
+
+	column filiere
+		dataType: string
+		isHidden
+		lineageTag: 5944ad87-7861-598b-a005-47e4220fc563
+		summarizeBy: none
+		sourceColumn: filiere
+
+		annotation SummarizationSetBy = User
+
+	column libelle
+		dataType: string
+		sortByColumn: ordre
+		lineageTag: cc969098-4ce3-5251-ae68-dc7d368b609f
+		summarizeBy: none
+		sourceColumn: libelle
+
+		annotation SummarizationSetBy = User
+
+	column renouvelable
+		dataType: boolean
+		lineageTag: 5daa7464-2edf-5cf8-bf09-0e3464d2d527
+		summarizeBy: none
+		sourceColumn: renouvelable
+
+		annotation SummarizationSetBy = User
+
+	column ordre
+		dataType: int64
+		isHidden
+		lineageTag: 94df475f-d58a-552f-a866-7b0abf4c9eaa
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	column couleur
+		dataType: string
+		isHidden
+		lineageTag: 6810f615-7969-5ed7-aa84-c8678150375b
+		summarizeBy: none
+		sourceColumn: couleur
+
+		annotation SummarizationSetBy = User
+
+	partition dim_filiere = entity
+		mode: directLake
+		source
+			entityName: dim_filiere
+			schemaName: dbo
+			expressionSource: DatabaseQuery

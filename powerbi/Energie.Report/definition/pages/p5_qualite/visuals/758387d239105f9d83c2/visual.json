@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "758387d239105f9d83c2",
+  "position": {
+    "x": 772,
+    "y": 482,
+    "z": 1500,
+    "width": 488,
+    "height": 226,
+    "tabOrder": 1500
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "journal_chargements"
+                    }
+                  },
+                  "Property": "horodatage_utc"
+                }
+              },
+              "queryRef": "journal_chargements.horodatage_utc",
+              "nativeQueryRef": "horodatage_utc",
+              "displayName": "Horodatage (UTC)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "journal_chargements"
+                    }
+                  },
+                  "Property": "etape"
+                }
+              },
+              "queryRef": "journal_chargements.etape",
+              "nativeQueryRef": "etape"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "journal_chargements"
+                    }
+                  },
+                  "Property": "objet"
+                }
+              },
+              "queryRef": "journal_chargements.objet",
+              "nativeQueryRef": "objet"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "journal_chargements"
+                    }
+                  },
+                  "Property": "lignes"
+                }
+              },
+              "queryRef": "journal_chargements.lignes",
+              "nativeQueryRef": "lignes",
+              "displayName": "Lignes"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "journal_chargements"
+                  }
+                },
+                "Property": "horodatage_utc"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Journal des chargements'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

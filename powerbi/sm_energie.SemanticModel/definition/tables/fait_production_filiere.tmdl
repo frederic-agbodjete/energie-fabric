@@ -1,0 +1,82 @@
+table fait_production_filiere
+	lineageTag: f03a0c96-6515-5492-83a3-28f29b7d5dd7
+
+	measure 'Production filière (GWh)' = DIVIDE ( SUM ( fait_production_filiere[mwh] ), 1000 )
+		formatString: #,0
+		displayFolder: Mix
+		lineageTag: 61696046-8202-5b73-932a-4754d0e1d64f
+
+	measure 'Part renouvelable' =
+			DIVIDE (
+			    CALCULATE ( [Production filière (GWh)], dim_filiere[renouvelable] = TRUE () ),
+			    CALCULATE ( [Production filière (GWh)], ALL ( dim_filiere ) )
+			)
+		formatString: 0.0%
+		displayFolder: Mix
+		lineageTag: 34dbb2c9-d0a0-595c-8ac7-b87149cef3c6
+
+	measure 'Part nucléaire' =
+			DIVIDE (
+			    CALCULATE ( [Production filière (GWh)], dim_filiere[filiere] = "nucleaire" ),
+			    CALCULATE ( [Production filière (GWh)], ALL ( dim_filiere ) )
+			)
+		formatString: 0.0%
+		displayFolder: Mix
+		lineageTag: 6d61d484-e801-50aa-b033-e4f8865dad98
+
+	measure 'Part dans le mix' = DIVIDE ( [Production filière (GWh)], CALCULATE ( [Production filière (GWh)], ALL ( dim_filiere ) ) )
+		formatString: 0.0%
+		displayFolder: Mix
+		lineageTag: 35c40434-9de2-5bef-829d-4b47b425967a
+
+	column code_region
+		dataType: int64
+		isHidden
+		lineageTag: acfa7cc9-83da-5913-9e5f-bb1c0726c4d2
+		summarizeBy: none
+		sourceColumn: code_region
+
+		annotation SummarizationSetBy = User
+
+	column date
+		dataType: dateTime
+		isHidden
+		lineageTag: e686f188-62ab-5547-bc35-dca53ed73702
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+	column filiere
+		dataType: string
+		isHidden
+		lineageTag: 0662d36f-7805-5f0c-8193-c7ad6f7e9321
+		summarizeBy: none
+		sourceColumn: filiere
+
+		annotation SummarizationSetBy = User
+
+	column mwh
+		dataType: double
+		isHidden
+		lineageTag: 337e0837-6b77-526f-bdd8-c53f2a7ced73
+		summarizeBy: sum
+		sourceColumn: mwh
+
+		annotation SummarizationSetBy = User
+
+	column cle_date
+		dataType: int64
+		isHidden
+		lineageTag: a2bc6fc1-a5f3-586e-ad5b-832134e12ef0
+		summarizeBy: none
+		sourceColumn: cle_date
+
+		annotation SummarizationSetBy = User
+
+	partition fait_production_filiere = entity
+		mode: directLake
+		source
+			entityName: fait_production_filiere
+			schemaName: dbo
+			expressionSource: DatabaseQuery

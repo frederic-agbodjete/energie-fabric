@@ -1,0 +1,18 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table dim_date
+ref table dim_region
+ref table dim_filiere
+ref table fait_energie_heure
+ref table fait_production_filiere
+ref table qualite_couverture
+ref table qualite_controles
+ref table journal_chargements

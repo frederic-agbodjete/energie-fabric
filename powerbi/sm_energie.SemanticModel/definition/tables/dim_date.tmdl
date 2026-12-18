@@ -1,0 +1,114 @@
+table dim_date
+	lineageTag: 85212aee-c946-5b0f-9292-734fecde57a3
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 3423e374-1505-5cea-937e-643abc91fcd5
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+	column cle_date
+		dataType: int64
+		isHidden
+		lineageTag: 0b08ce99-676e-5f36-8448-f1b3a24202e4
+		summarizeBy: none
+		sourceColumn: cle_date
+
+		annotation SummarizationSetBy = User
+
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: b22029f8-ce86-5971-963b-6931b1dab9fe
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = User
+
+	column mois
+		dataType: int64
+		isHidden
+		lineageTag: c403db60-0b73-53e5-8d09-c8e5e140de02
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = User
+
+	column nom_mois
+		dataType: string
+		sortByColumn: mois
+		lineageTag: 4427babb-4d18-5af5-a153-bb608a20d40e
+		summarizeBy: none
+		sourceColumn: nom_mois
+
+		annotation SummarizationSetBy = User
+
+	column annee_mois
+		dataType: string
+		lineageTag: 7c2c76b8-7dd5-5515-8a5b-ab7848d951ee
+		summarizeBy: none
+		sourceColumn: annee_mois
+
+		annotation SummarizationSetBy = User
+
+	column trimestre
+		dataType: string
+		lineageTag: f9d96365-47ab-54e6-b59c-a23e23fd7985
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = User
+
+	column num_jour_semaine
+		dataType: int64
+		isHidden
+		lineageTag: ab857765-a1f1-55b6-869d-e54d2fc62e52
+		summarizeBy: none
+		sourceColumn: num_jour_semaine
+
+		annotation SummarizationSetBy = User
+
+	column jour_semaine
+		dataType: string
+		sortByColumn: num_jour_semaine
+		lineageTag: 8b9afd93-3ab7-51a2-be74-04a7d8a1032d
+		summarizeBy: none
+		sourceColumn: jour_semaine
+
+		annotation SummarizationSetBy = User
+
+	column type_jour
+		dataType: string
+		lineageTag: c610ef29-3176-5f58-ba02-d66358d024bf
+		summarizeBy: none
+		sourceColumn: type_jour
+
+		annotation SummarizationSetBy = User
+
+	column saison
+		dataType: string
+		lineageTag: 9f236969-d27f-5984-9744-ef1d416d4f3b
+		summarizeBy: none
+		sourceColumn: saison
+
+		annotation SummarizationSetBy = User
+
+	column ferie
+		dataType: boolean
+		lineageTag: ca685a15-0ce7-51ea-a9fa-4c0ff4a939e5
+		summarizeBy: none
+		sourceColumn: ferie
+
+		annotation SummarizationSetBy = User
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: dbo
+			expressionSource: DatabaseQuery

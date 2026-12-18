@@ -1,0 +1,27 @@
+relationship 964a35be-d7dc-50bf-8ab9-1f5a4fe96f8a
+	fromColumn: fait_energie_heure.date
+	toColumn: dim_date.date
+
+relationship 09f91c7c-4556-567b-bb0f-a99e8dfe8b30
+	fromColumn: fait_energie_heure.code_region
+	toColumn: dim_region.code_region
+
+relationship a47495fe-a9ee-50d3-a496-206dad5897d3
+	fromColumn: fait_production_filiere.date
+	toColumn: dim_date.date
+
+relationship e14de946-1010-597b-b630-508ac1978ea5
+	fromColumn: fait_production_filiere.code_region
+	toColumn: dim_region.code_region
+
+relationship 4b80d14d-7e7d-5e30-8891-5ac1face3dda
+	fromColumn: fait_production_filiere.filiere
+	toColumn: dim_filiere.filiere
+
+relationship a1219b3d-4ba1-5a79-8615-46f5402a0127
+	fromColumn: qualite_couverture.date_utc
+	toColumn: dim_date.date
+
+relationship fbd40271-a595-5266-aa3d-575dc6a1ab27
+	fromColumn: qualite_couverture.code_region
+	toColumn: dim_region.code_region

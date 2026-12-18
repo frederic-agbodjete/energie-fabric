@@ -1,0 +1,168 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "52a4e0f958fa5255ae1c",
+  "position": {
+    "x": 20,
+    "y": 152,
+    "z": 1000,
+    "width": 740,
+    "height": 556,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_region"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "dim_region.region",
+              "nativeQueryRef": "region"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_energie_heure"
+                    }
+                  },
+                  "Property": "Consommation (GWh)"
+                }
+              },
+              "queryRef": "fait_energie_heure.Consommation (GWh)",
+              "nativeQueryRef": "Consommation (GWh)",
+              "displayName": "Consommation (GWh)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_energie_heure"
+                    }
+                  },
+                  "Property": "Production (GWh)"
+                }
+              },
+              "queryRef": "fait_energie_heure.Production (GWh)",
+              "nativeQueryRef": "Production (GWh)",
+              "displayName": "Production (GWh)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_energie_heure"
+                    }
+                  },
+                  "Property": "Taux de couverture"
+                }
+              },
+              "queryRef": "fait_energie_heure.Taux de couverture",
+              "nativeQueryRef": "Taux de couverture",
+              "displayName": "Couverture"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_energie_heure"
+                    }
+                  },
+                  "Property": "Solde des échanges (GWh)"
+                }
+              },
+              "queryRef": "fait_energie_heure.Solde des échanges (GWh)",
+              "nativeQueryRef": "Solde des échanges (GWh)",
+              "displayName": "Échanges (GWh)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_energie_heure"
+                    }
+                  },
+                  "Property": "Profil régional"
+                }
+              },
+              "queryRef": "fait_energie_heure.Profil régional",
+              "nativeQueryRef": "Profil régional",
+              "displayName": "Profil"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_production_filiere"
+                    }
+                  },
+                  "Property": "Part renouvelable"
+                }
+              },
+              "queryRef": "fait_production_filiere.Part renouvelable",
+              "nativeQueryRef": "Part renouvelable",
+              "displayName": "Renouvelable"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fait_energie_heure"
+                  }
+                },
+                "Property": "Taux de couverture"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bilan électrique par région'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

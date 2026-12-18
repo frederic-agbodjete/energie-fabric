@@ -1,0 +1,82 @@
+table qualite_couverture
+	lineageTag: aa33d2a2-3e6a-5a1e-9c9f-ae8eca7545c0
+
+	measure 'Complétude' = DIVIDE ( SUM ( qualite_couverture[nb_creneaux] ), SUM ( qualite_couverture[attendu] ) )
+		formatString: 0.0%
+		displayFolder: Qualité
+		lineageTag: 2fa6098f-590f-533d-bf1b-b8343841e6f1
+
+	measure 'Jours-région sans donnée' = COUNTROWS ( FILTER ( qualite_couverture, qualite_couverture[nb_creneaux] = 0 ) ) + 0
+		formatString: #,0
+		displayFolder: Qualité
+		lineageTag: ab37eb06-6471-5542-9c9f-c0dcca62d17e
+
+	measure 'Jours-région incomplets' = COUNTROWS ( FILTER ( qualite_couverture, qualite_couverture[nb_creneaux] > 0 && qualite_couverture[nb_creneaux] < 48 ) ) + 0
+		formatString: #,0
+		displayFolder: Qualité
+		lineageTag: 6d6acbe9-37d5-5eed-8652-3e7af69c39fa
+
+	measure 'Couleur complétude' =
+			VAR c = [Complétude]
+			RETURN SWITCH ( TRUE (), ISBLANK ( c ), BLANK (), c >= 0.999, "#2DD4BF", c >= 0.9, "#FBBF24", "#FB7185" )
+		displayFolder: Qualité
+		lineageTag: 304d880f-3592-5dbf-ad9d-908d8006e6ce
+
+	column date_utc
+		dataType: dateTime
+		isHidden
+		lineageTag: ac3f3820-1811-52cc-99f8-513caf843f85
+		summarizeBy: none
+		sourceColumn: date_utc
+
+		annotation SummarizationSetBy = User
+
+	column code_region
+		dataType: int64
+		isHidden
+		lineageTag: 96f385b6-1a70-575d-b6ca-e8eb9ae548bf
+		summarizeBy: none
+		sourceColumn: code_region
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		isHidden
+		lineageTag: 7447da65-dfc2-5f3d-9828-2ea4aa9fc08b
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column nb_creneaux
+		dataType: int64
+		lineageTag: b95083e9-503b-57a7-9227-c4a460bbfa68
+		summarizeBy: sum
+		sourceColumn: nb_creneaux
+
+		annotation SummarizationSetBy = User
+
+	column source
+		dataType: string
+		lineageTag: 36d3afe1-e263-55ea-a417-fab31ee78b6e
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	column attendu
+		dataType: int64
+		isHidden
+		lineageTag: bd9e2481-515a-5a38-85c3-7561948494fe
+		summarizeBy: sum
+		sourceColumn: attendu
+
+		annotation SummarizationSetBy = User
+
+	partition qualite_couverture = entity
+		mode: directLake
+		source
+			entityName: qualite_couverture
+			schemaName: dbo
+			expressionSource: DatabaseQuery
