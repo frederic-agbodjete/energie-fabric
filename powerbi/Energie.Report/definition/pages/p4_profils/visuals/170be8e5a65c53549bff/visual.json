@@ -23,12 +23,12 @@
                       "Entity": "fait_energie_heure"
                     }
                   },
-                  "Property": "Consommation moyenne (MW)"
+                  "Property": "Puissance moyenne (GW)"
                 }
               },
-              "queryRef": "fait_energie_heure.Consommation moyenne (MW)",
-              "nativeQueryRef": "Consommation moyenne (MW)",
-              "displayName": "Puissance moyenne appelée (MW)"
+              "queryRef": "fait_energie_heure.Puissance moyenne (GW)",
+              "nativeQueryRef": "Puissance moyenne (GW)",
+              "displayName": "Puissance moyenne appelée (GW)"
             }
           ]
         }

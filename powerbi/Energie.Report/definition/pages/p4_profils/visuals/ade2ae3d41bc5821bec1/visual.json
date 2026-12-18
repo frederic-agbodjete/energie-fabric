@@ -23,12 +23,12 @@
                       "Entity": "fait_energie_heure"
                     }
                   },
-                  "Property": "Pointe horaire (MW)"
+                  "Property": "Pointe horaire (GW)"
                 }
               },
-              "queryRef": "fait_energie_heure.Pointe horaire (MW)",
-              "nativeQueryRef": "Pointe horaire (MW)",
-              "displayName": "Pointe horaire (MW)"
+              "queryRef": "fait_energie_heure.Pointe horaire (GW)",
+              "nativeQueryRef": "Pointe horaire (GW)",
+              "displayName": "Pointe horaire (GW)"
             }
           ]
         }

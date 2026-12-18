@@ -23,12 +23,12 @@
                       "Entity": "fait_production_filiere"
                     }
                   },
-                  "Property": "Production filière (GWh)"
+                  "Property": "Production filière (TWh)"
                 }
               },
-              "queryRef": "fait_production_filiere.Production filière (GWh)",
-              "nativeQueryRef": "Production filière (GWh)",
-              "displayName": "Production (GWh)"
+              "queryRef": "fait_production_filiere.Production filière (TWh)",
+              "nativeQueryRef": "Production filière (TWh)",
+              "displayName": "Production (TWh)"
             }
           ]
         }

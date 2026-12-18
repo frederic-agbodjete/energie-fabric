@@ -59,11 +59,11 @@
                       "Entity": "fait_energie_heure"
                     }
                   },
-                  "Property": "Consommation moyenne (MW)"
+                  "Property": "Puissance moyenne (GW)"
                 }
               },
-              "queryRef": "fait_energie_heure.Consommation moyenne (MW)",
-              "nativeQueryRef": "Consommation moyenne (MW)",
+              "queryRef": "fait_energie_heure.Puissance moyenne (GW)",
+              "nativeQueryRef": "Puissance moyenne (GW)",
               "displayName": "Puissance moyenne"
             }
           ]
@@ -132,6 +132,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
             }
           }
         }
@@ -178,7 +185,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Courbe de charge moyenne par heure (MW)'"
+                  "Value": "'Courbe de charge moyenne par heure (GW)'"
                 }
               }
             }

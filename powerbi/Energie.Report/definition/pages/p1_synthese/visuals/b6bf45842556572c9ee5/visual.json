@@ -41,11 +41,11 @@
                       "Entity": "fait_energie_heure"
                     }
                   },
-                  "Property": "Consommation (GWh)"
+                  "Property": "Consommation (TWh)"
                 }
               },
-              "queryRef": "fait_energie_heure.Consommation (GWh)",
-              "nativeQueryRef": "Consommation (GWh)",
+              "queryRef": "fait_energie_heure.Consommation (TWh)",
+              "nativeQueryRef": "Consommation (TWh)",
               "displayName": "Consommation"
             }
           ]
@@ -114,6 +114,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
             }
           }
         }
@@ -134,7 +141,7 @@
             }
           },
           "selector": {
-            "metadata": "fait_energie_heure.Consommation (GWh)"
+            "metadata": "fait_energie_heure.Consommation (TWh)"
           }
         }
       ]
@@ -153,7 +160,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Consommation annuelle (GWh)'"
+                  "Value": "'Consommation annuelle (TWh)'"
                 }
               }
             }

@@ -1,15 +1,15 @@
 table fait_production_filiere
 	lineageTag: f03a0c96-6515-5492-83a3-28f29b7d5dd7
 
-	measure 'Production filière (GWh)' = DIVIDE ( SUM ( fait_production_filiere[mwh] ), 1000 )
-		formatString: #,0
+	measure 'Production filière (TWh)' = DIVIDE ( SUM ( fait_production_filiere[mwh] ), 1000000 )
+		formatString: #,0.0
 		displayFolder: Mix
-		lineageTag: 61696046-8202-5b73-932a-4754d0e1d64f
+		lineageTag: fda6bd3a-ebfb-5ab5-abf6-62b23a8455d3
 
 	measure 'Part renouvelable' =
 			DIVIDE (
-			    CALCULATE ( [Production filière (GWh)], dim_filiere[renouvelable] = TRUE () ),
-			    CALCULATE ( [Production filière (GWh)], ALL ( dim_filiere ) )
+			    CALCULATE ( [Production filière (TWh)], dim_filiere[renouvelable] = TRUE () ),
+			    CALCULATE ( [Production filière (TWh)], ALL ( dim_filiere ) )
 			)
 		formatString: 0.0%
 		displayFolder: Mix
@@ -17,14 +17,14 @@ table fait_production_filiere
 
 	measure 'Part nucléaire' =
 			DIVIDE (
-			    CALCULATE ( [Production filière (GWh)], dim_filiere[filiere] = "nucleaire" ),
-			    CALCULATE ( [Production filière (GWh)], ALL ( dim_filiere ) )
+			    CALCULATE ( [Production filière (TWh)], dim_filiere[filiere] = "nucleaire" ),
+			    CALCULATE ( [Production filière (TWh)], ALL ( dim_filiere ) )
 			)
 		formatString: 0.0%
 		displayFolder: Mix
 		lineageTag: 6d61d484-e801-50aa-b033-e4f8865dad98
 
-	measure 'Part dans le mix' = DIVIDE ( [Production filière (GWh)], CALCULATE ( [Production filière (GWh)], ALL ( dim_filiere ) ) )
+	measure 'Part dans le mix' = DIVIDE ( [Production filière (TWh)], CALCULATE ( [Production filière (TWh)], ALL ( dim_filiere ) ) )
 		formatString: 0.0%
 		displayFolder: Mix
 		lineageTag: 35c40434-9de2-5bef-829d-4b47b425967a

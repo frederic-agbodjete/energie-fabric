@@ -41,11 +41,11 @@
                       "Entity": "fait_energie_heure"
                     }
                   },
-                  "Property": "Consommation (GWh)"
+                  "Property": "Consommation (TWh)"
                 }
               },
-              "queryRef": "fait_energie_heure.Consommation (GWh)",
-              "nativeQueryRef": "Consommation (GWh)",
+              "queryRef": "fait_energie_heure.Consommation (TWh)",
+              "nativeQueryRef": "Consommation (TWh)",
               "displayName": "Consommation"
             },
             {
@@ -56,11 +56,11 @@
                       "Entity": "fait_energie_heure"
                     }
                   },
-                  "Property": "Production (GWh)"
+                  "Property": "Production (TWh)"
                 }
               },
-              "queryRef": "fait_energie_heure.Production (GWh)",
-              "nativeQueryRef": "Production (GWh)",
+              "queryRef": "fait_energie_heure.Production (TWh)",
+              "nativeQueryRef": "Production (TWh)",
               "displayName": "Production"
             }
           ]
@@ -129,6 +129,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
             }
           }
         }
@@ -176,7 +183,7 @@
             }
           },
           "selector": {
-            "metadata": "fait_energie_heure.Consommation (GWh)"
+            "metadata": "fait_energie_heure.Consommation (TWh)"
           }
         },
         {
@@ -194,7 +201,7 @@
             }
           },
           "selector": {
-            "metadata": "fait_energie_heure.Production (GWh)"
+            "metadata": "fait_energie_heure.Production (TWh)"
           }
         }
       ]
@@ -213,7 +220,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Consommation et production mensuelles (GWh)'"
+                  "Value": "'Consommation et production mensuelles (TWh)'"
                 }
               }
             }

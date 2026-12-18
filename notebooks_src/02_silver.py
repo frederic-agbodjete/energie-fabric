@@ -105,13 +105,16 @@ couverture = (
     .agg(F.count("*").alias("nb_creneaux"), F.first("source").alias("source"))
     .withColumn("attendu", F.lit(48))
 )
+# Bornes de l'analyse : on écarte la demi-heure du 31/12/2012 (UTC) qui ouvre la série et le jour en cours, forcément partiel.
 # Les jours sans aucune donnée n'apparaissent pas dans un groupBy : on les reconstitue avec un calendrier complet.
-bornes = silver.agg(F.to_date(F.min("horodatage_utc")).alias("d0"), F.to_date(F.max("horodatage_utc")).alias("d1")).first()
+bornes = silver.agg(F.greatest(F.to_date(F.min("horodatage_utc")), F.lit("2013-01-01").cast("date")).alias("d0"),
+                    F.date_sub(F.current_date(), 1).alias("d1")).first()
 calendrier = spark.sql(f"SELECT explode(sequence(date'{bornes.d0}', date'{bornes.d1}', interval 1 day)) AS date_utc")
 regions = silver.select("code_region", "region").distinct()
 couverture = (
     calendrier.crossJoin(regions).join(couverture, ["date_utc", "code_region", "region"], "left")
     .fillna({"nb_creneaux": 0, "attendu": 48, "source": "absent"})
+    .where(F.col("date_utc").between(bornes.d0, bornes.d1))
 )
 couverture.write.mode("overwrite").format("delta").option("overwriteSchema", "true").saveAsTable("qualite_couverture")
 

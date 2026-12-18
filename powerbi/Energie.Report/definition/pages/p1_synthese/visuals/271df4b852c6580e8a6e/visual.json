@@ -23,12 +23,12 @@
                       "Entity": "fait_energie_heure"
                     }
                   },
-                  "Property": "Consommation (GWh)"
+                  "Property": "Consommation (TWh)"
                 }
               },
-              "queryRef": "fait_energie_heure.Consommation (GWh)",
-              "nativeQueryRef": "Consommation (GWh)",
-              "displayName": "Consommation (GWh)"
+              "queryRef": "fait_energie_heure.Consommation (TWh)",
+              "nativeQueryRef": "Consommation (TWh)",
+              "displayName": "Consommation (TWh)"
             }
           ]
         }

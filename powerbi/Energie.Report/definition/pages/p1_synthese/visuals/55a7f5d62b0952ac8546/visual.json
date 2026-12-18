@@ -23,12 +23,12 @@
                       "Entity": "fait_energie_heure"
                     }
                   },
-                  "Property": "Production (GWh)"
+                  "Property": "Production (TWh)"
                 }
               },
-              "queryRef": "fait_energie_heure.Production (GWh)",
-              "nativeQueryRef": "Production (GWh)",
-              "displayName": "Production (GWh)"
+              "queryRef": "fait_energie_heure.Production (TWh)",
+              "nativeQueryRef": "Production (TWh)",
+              "displayName": "Production (TWh)"
             }
           ]
         }

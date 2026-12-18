@@ -10,8 +10,8 @@ import time
 import requests
 import sempy.fabric as fabric
 
-DEPOT = "https://raw.githubusercontent.com/frederic-agbodjete/energie-fabric/main/notebooks"
-NOTEBOOKS = ["01_ingestion_bronze", "02_silver", "03_gold"]
+DEPOT = f"https://raw.githubusercontent.com/frederic-agbodjete/energie-fabric/{globals().get('REF_GIT', 'main')}/notebooks"
+NOTEBOOKS = ["00_orchestration", "01_ingestion_bronze", "02_silver", "03_gold"]
 
 client = fabric.FabricRestClient()
 ws = fabric.get_workspace_id()

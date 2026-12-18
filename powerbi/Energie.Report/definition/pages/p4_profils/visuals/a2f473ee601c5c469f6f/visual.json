@@ -41,11 +41,11 @@
                       "Entity": "fait_energie_heure"
                     }
                   },
-                  "Property": "Consommation moyenne (MW)"
+                  "Property": "Puissance moyenne (GW)"
                 }
               },
-              "queryRef": "fait_energie_heure.Consommation moyenne (MW)",
-              "nativeQueryRef": "Consommation moyenne (MW)",
+              "queryRef": "fait_energie_heure.Puissance moyenne (GW)",
+              "nativeQueryRef": "Puissance moyenne (GW)",
               "displayName": "Puissance moyenne"
             }
           ]
@@ -114,6 +114,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
             }
           }
         }
@@ -134,7 +141,7 @@
             }
           },
           "selector": {
-            "metadata": "fait_energie_heure.Consommation moyenne (MW)"
+            "metadata": "fait_energie_heure.Puissance moyenne (GW)"
           }
         }
       ]
@@ -153,7 +160,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Puissance moyenne par jour de la semaine (MW)'"
+                  "Value": "'Puissance moyenne par jour de la semaine (GW)'"
                 }
               }
             }

@@ -46,35 +46,35 @@ TABLES = {
 F, P, Q = "fait_energie_heure", "fait_production_filiere", "qualite_couverture"
 MESURES = {
     F: [
-        ("Consommation (GWh)", "DIVIDE ( SUM ( fait_energie_heure[consommation_mwh] ), 1000 )", "#,0", "Bilan"),
-        ("Production (GWh)", "DIVIDE ( SUM ( fait_energie_heure[production_mwh] ), 1000 )", "#,0", "Bilan"),
-        ("Taux de couverture", "DIVIDE ( [Production (GWh)], [Consommation (GWh)] )", "0%", "Bilan"),
-        ("Solde des échanges (GWh)", "DIVIDE ( SUM ( fait_energie_heure[echanges_mwh] ), 1000 )", "+#,0;-#,0;0", "Échanges"),
+        ("Consommation (TWh)", "DIVIDE ( SUM ( fait_energie_heure[consommation_mwh] ), 1000000 )", "#,0.0", "Bilan"),
+        ("Production (TWh)", "DIVIDE ( SUM ( fait_energie_heure[production_mwh] ), 1000000 )", "#,0.0", "Bilan"),
+        ("Taux de couverture", "DIVIDE ( [Production (TWh)], [Consommation (TWh)] )", "0%", "Bilan"),
+        ("Solde des échanges (TWh)", "DIVIDE ( SUM ( fait_energie_heure[echanges_mwh] ), 1000000 )", "+#,0.0;-#,0.0;0", "Échanges"),
         ("Profil régional",
-         "VAR s = [Solde des échanges (GWh)]\nRETURN IF ( ISBLANK ( s ), BLANK (), IF ( s > 0, \"Importatrice\", \"Exportatrice\" ) )",
+         "VAR s = [Solde des échanges (TWh)]\nRETURN IF ( ISBLANK ( s ), BLANK (), IF ( s > 0, \"Importatrice\", \"Exportatrice\" ) )",
          None, "Échanges"),
-        ("Consommation moyenne (MW)",
+        ("Puissance moyenne (GW)",
          "DIVIDE ( SUM ( fait_energie_heure[consommation_mwh] ), SUM ( fait_energie_heure[nb_demi_heures] ) * 0.5 )"
-         " * DISTINCTCOUNT ( fait_energie_heure[code_region] )", "#,0", "Puissance"),
-        ("Pointe horaire (MW)",
+         " * DISTINCTCOUNT ( fait_energie_heure[code_region] ) / 1000", "#,0.0", "Puissance"),
+        ("Pointe horaire (GW)",
          "MAXX (\n    SUMMARIZE ( fait_energie_heure, fait_energie_heure[date], fait_energie_heure[heure] ),\n"
-         "    CALCULATE ( SUM ( fait_energie_heure[consommation_mwh] ) )\n)", "#,0", "Puissance"),
-        ("Consommation N-1 (GWh)", "CALCULATE ( [Consommation (GWh)], SAMEPERIODLASTYEAR ( dim_date[date] ) )", "#,0", "Bilan"),
+         "    CALCULATE ( SUM ( fait_energie_heure[consommation_mwh] ) )\n) / 1000", "#,0.0", "Puissance"),
+        ("Consommation N-1 (TWh)", "CALCULATE ( [Consommation (TWh)], SAMEPERIODLASTYEAR ( dim_date[date] ) )", "#,0.0", "Bilan"),
         ("Évolution vs N-1",
-         "VAR n1 = [Consommation N-1 (GWh)]\nRETURN IF ( NOT ISBLANK ( n1 ), DIVIDE ( [Consommation (GWh)] - n1, n1 ) )",
+         "VAR n1 = [Consommation N-1 (TWh)]\nRETURN IF ( HASONEVALUE ( dim_date[annee] ) && NOT ISBLANK ( n1 ), DIVIDE ( [Consommation (TWh)] - n1, n1 ) )",
          "+0.0%;-0.0%;0.0%", "Bilan"),
         ("Dernière donnée", "MAX ( fait_energie_heure[date] )", "dd/mm/yyyy", "Qualité"),
     ],
     P: [
-        ("Production filière (GWh)", "DIVIDE ( SUM ( fait_production_filiere[mwh] ), 1000 )", "#,0", "Mix"),
+        ("Production filière (TWh)", "DIVIDE ( SUM ( fait_production_filiere[mwh] ), 1000000 )", "#,0.0", "Mix"),
         ("Part renouvelable",
-         "DIVIDE (\n    CALCULATE ( [Production filière (GWh)], dim_filiere[renouvelable] = TRUE () ),\n"
-         "    CALCULATE ( [Production filière (GWh)], ALL ( dim_filiere ) )\n)", "0.0%", "Mix"),
+         "DIVIDE (\n    CALCULATE ( [Production filière (TWh)], dim_filiere[renouvelable] = TRUE () ),\n"
+         "    CALCULATE ( [Production filière (TWh)], ALL ( dim_filiere ) )\n)", "0.0%", "Mix"),
         ("Part nucléaire",
-         "DIVIDE (\n    CALCULATE ( [Production filière (GWh)], dim_filiere[filiere] = \"nucleaire\" ),\n"
-         "    CALCULATE ( [Production filière (GWh)], ALL ( dim_filiere ) )\n)", "0.0%", "Mix"),
+         "DIVIDE (\n    CALCULATE ( [Production filière (TWh)], dim_filiere[filiere] = \"nucleaire\" ),\n"
+         "    CALCULATE ( [Production filière (TWh)], ALL ( dim_filiere ) )\n)", "0.0%", "Mix"),
         ("Part dans le mix",
-         "DIVIDE ( [Production filière (GWh)], CALCULATE ( [Production filière (GWh)], ALL ( dim_filiere ) ) )", "0.0%", "Mix"),
+         "DIVIDE ( [Production filière (TWh)], CALCULATE ( [Production filière (TWh)], ALL ( dim_filiere ) ) )", "0.0%", "Mix"),
     ],
     Q: [
         ("Complétude", "DIVIDE ( SUM ( qualite_couverture[nb_creneaux] ), SUM ( qualite_couverture[attendu] ) )", "0.0%", "Qualité"),
@@ -267,7 +267,7 @@ class Page:
 
 def axes(legende=True):
     o = {"valueAxis": [{"properties": {"show": L(True), "showAxisTitle": L(False), "gridlineShow": L(True)}}],
-         "categoryAxis": [{"properties": {"show": L(True), "showAxisTitle": L(False)}}]}
+         "categoryAxis": [{"properties": {"show": L(True), "showAxisTitle": L(False), "axisType": L("Categorical")}}]}
     if legende:
         o["legend"] = [{"properties": {"show": L(True), "position": L("Top"), "showTitle": L(False)}}]
     return o
@@ -293,64 +293,64 @@ def pages():
 
     # ---------------------------------------------------------------- 1. Synthèse
     p1.slicers(std)
-    p1.kpis(152, [(mes("Consommation (GWh)"), "Consommation (GWh)"), (mes("Production (GWh)"), "Production (GWh)"),
+    p1.kpis(152, [(mes("Consommation (TWh)"), "Consommation (TWh)"), (mes("Production (TWh)"), "Production (TWh)"),
                   (mes("Taux de couverture"), "Taux de couverture"), (mes("Part renouvelable", P), "Part renouvelable"),
-                  (mes("Pointe horaire (MW)"), "Pointe horaire (MW)"), (mes("Évolution vs N-1"), "Consommation vs N-1")])
-    p1.add("lineChart", 20, 256, 820, 220, roles={"Category": [mois], "Y": [(mes("Consommation (GWh)"), "Consommation"),
-                                                                            (mes("Production (GWh)"), "Production")]},
-           titre="Consommation et production mensuelles (GWh)", sort=(mois, "Ascending"),
-           objects={**axes(), "dataPoint": serie(f"{F}.Consommation (GWh)", TEAL) + serie(f"{F}.Production (GWh)", AMBER)})
-    p1.add("donutChart", 852, 256, 408, 220, roles={"Category": [filiere], "Y": [(mes("Production filière (GWh)", P), "Production")]},
+                  (mes("Pointe horaire (GW)"), "Pointe horaire (GW)"), (mes("Évolution vs N-1"), "Consommation vs N-1")])
+    p1.add("lineChart", 20, 256, 820, 220, roles={"Category": [mois], "Y": [(mes("Consommation (TWh)"), "Consommation"),
+                                                                            (mes("Production (TWh)"), "Production")]},
+           titre="Consommation et production mensuelles (TWh)", sort=(mois, "Ascending"),
+           objects={**axes(), "dataPoint": serie(f"{F}.Consommation (TWh)", TEAL) + serie(f"{F}.Production (TWh)", AMBER)})
+    p1.add("donutChart", 852, 256, 408, 220, roles={"Category": [filiere], "Y": [(mes("Production filière (TWh)", P), "Production")]},
            titre="Mix de production", objects={"legend": [{"properties": {"show": L(True), "position": L("Right")}}],
                                                "labels": [{"properties": {"labelStyle": L("Percent of total")}}]})
     p1.add("clusteredBarChart", 20, 488, 620, 220, roles={"Category": [region], "Y": [(mes("Taux de couverture"), "Taux de couverture")]},
            titre="Taux de couverture par région (production / consommation)", sort=(mes("Taux de couverture"), "Descending"),
            objects={**axes(False), "dataPoint": serie(f"{F}.Taux de couverture", VIOLET), "labels": [{"properties": {"show": L(True)}}]})
-    p1.add("columnChart", 652, 488, 608, 220, roles={"Category": [annee], "Y": [(mes("Consommation (GWh)"), "Consommation")]},
-           titre="Consommation annuelle (GWh)", sort=(annee, "Ascending"),
-           objects={**axes(False), "dataPoint": serie(f"{F}.Consommation (GWh)", SKY)})
+    p1.add("columnChart", 652, 488, 608, 220, roles={"Category": [annee], "Y": [(mes("Consommation (TWh)"), "Consommation")]},
+           titre="Consommation annuelle (TWh)", sort=(annee, "Ascending"),
+           objects={**axes(False), "dataPoint": serie(f"{F}.Consommation (TWh)", SKY)})
 
     # ---------------------------------------------------------------- 2. Régions
     p2.slicers(std[:1] + std[2:])
     p2.add("tableEx", 20, 152, 740, 556, roles={"Values": [
-        region, (mes("Consommation (GWh)"), "Consommation (GWh)"), (mes("Production (GWh)"), "Production (GWh)"),
-        (mes("Taux de couverture"), "Couverture"), (mes("Solde des échanges (GWh)"), "Échanges (GWh)"),
+        region, (mes("Consommation (TWh)"), "Consommation (TWh)"), (mes("Production (TWh)"), "Production (TWh)"),
+        (mes("Taux de couverture"), "Couverture"), (mes("Solde des échanges (TWh)"), "Échanges (TWh)"),
         (mes("Profil régional"), "Profil"), (mes("Part renouvelable", P), "Renouvelable")]},
         titre="Bilan électrique par région", sort=(mes("Taux de couverture"), "Descending"))
-    p2.add("clusteredBarChart", 772, 152, 488, 556, roles={"Category": [region], "Y": [(mes("Solde des échanges (GWh)"), "Solde")]},
-           titre="Solde des échanges (GWh) : + importatrice, − exportatrice", sort=(mes("Solde des échanges (GWh)"), "Descending"),
-           objects={**axes(False), "dataPoint": serie(f"{F}.Solde des échanges (GWh)", CORAL), "labels": [{"properties": {"show": L(True)}}]})
+    p2.add("clusteredBarChart", 772, 152, 488, 556, roles={"Category": [region], "Y": [(mes("Solde des échanges (TWh)"), "Solde")]},
+           titre="Solde des échanges (TWh) : + importatrice, − exportatrice", sort=(mes("Solde des échanges (TWh)"), "Descending"),
+           objects={**axes(False), "dataPoint": serie(f"{F}.Solde des échanges (TWh)", CORAL), "labels": [{"properties": {"show": L(True)}}]})
 
     # ---------------------------------------------------------------- 3. Mix
     p3.slicers(std)
-    p3.kpis(152, [(mes("Production filière (GWh)", P), "Production (GWh)"), (mes("Part renouvelable", P), "Part renouvelable"),
+    p3.kpis(152, [(mes("Production filière (TWh)", P), "Production (TWh)"), (mes("Part renouvelable", P), "Part renouvelable"),
                   (mes("Part nucléaire", P), "Part nucléaire")])
     p3.add("columnChart", 20, 256, 740, 452, roles={"Category": [annee], "Series": [filiere],
-                                                    "Y": [(mes("Production filière (GWh)", P), "Production")]},
-           titre="Production par filière et par année (GWh)", sort=(annee, "Ascending"), objects=axes())
+                                                    "Y": [(mes("Production filière (TWh)", P), "Production")]},
+           titre="Production par filière et par année (TWh)", sort=(annee, "Ascending"), objects=axes())
     p3.add("hundredPercentStackedBarChart", 772, 256, 488, 452, roles={"Category": [region], "Series": [filiere],
-                                                                       "Y": [(mes("Production filière (GWh)", P), "Production")]},
+                                                                       "Y": [(mes("Production filière (TWh)", P), "Production")]},
            titre="Mix de production par région", objects=axes())
 
     # ---------------------------------------------------------------- 4. Profils
     p4.slicers(std)
     p4.add("lineChart", 20, 152, 820, 300, roles={"Category": [col(F, "heure")], "Series": [col("dim_date", "type_jour")],
-                                                  "Y": [(mes("Consommation moyenne (MW)"), "Puissance moyenne")]},
-           titre="Courbe de charge moyenne par heure (MW)", sort=(col(F, "heure"), "Ascending"), objects=axes())
-    p4.add("card", 852, 152, 408, 144, roles={"Values": [(mes("Pointe horaire (MW)"), "Pointe horaire (MW)")]},
+                                                  "Y": [(mes("Puissance moyenne (GW)"), "Puissance moyenne")]},
+           titre="Courbe de charge moyenne par heure (GW)", sort=(col(F, "heure"), "Ascending"), objects=axes())
+    p4.add("card", 852, 152, 408, 144, roles={"Values": [(mes("Pointe horaire (GW)"), "Pointe horaire (GW)")]},
            container={"title": [{"properties": {"show": L(False)}}]},
            objects={"labels": [{"properties": {"color": C(CORAL), "fontSize": L(28)}}]})
-    p4.add("card", 852, 308, 408, 144, roles={"Values": [(mes("Consommation moyenne (MW)"), "Puissance moyenne appelée (MW)")]},
+    p4.add("card", 852, 308, 408, 144, roles={"Values": [(mes("Puissance moyenne (GW)"), "Puissance moyenne appelée (GW)")]},
            container={"title": [{"properties": {"show": L(False)}}]},
            objects={"labels": [{"properties": {"color": C(TEAL), "fontSize": L(28)}}]})
     p4.add("columnChart", 20, 464, 620, 244, roles={"Category": [col("dim_date", "nom_mois")],
-                                                    "Y": [(mes("Consommation moyenne (MW)"), "Puissance moyenne")]},
-           titre="Saisonnalité : puissance moyenne par mois (MW)", sort=(col("dim_date", "nom_mois"), "Ascending"),
-           objects={**axes(False), "dataPoint": serie(f"{F}.Consommation moyenne (MW)", SKY)})
+                                                    "Y": [(mes("Puissance moyenne (GW)"), "Puissance moyenne")]},
+           titre="Saisonnalité : puissance moyenne par mois (GW)", sort=(col("dim_date", "nom_mois"), "Ascending"),
+           objects={**axes(False), "dataPoint": serie(f"{F}.Puissance moyenne (GW)", SKY)})
     p4.add("columnChart", 652, 464, 608, 244, roles={"Category": [col("dim_date", "jour_semaine")],
-                                                     "Y": [(mes("Consommation moyenne (MW)"), "Puissance moyenne")]},
-           titre="Puissance moyenne par jour de la semaine (MW)", sort=(col("dim_date", "jour_semaine"), "Ascending"),
-           objects={**axes(False), "dataPoint": serie(f"{F}.Consommation moyenne (MW)", VIOLET)})
+                                                     "Y": [(mes("Puissance moyenne (GW)"), "Puissance moyenne")]},
+           titre="Puissance moyenne par jour de la semaine (GW)", sort=(col("dim_date", "jour_semaine"), "Ascending"),
+           objects={**axes(False), "dataPoint": serie(f"{F}.Puissance moyenne (GW)", VIOLET)})
 
     # ---------------------------------------------------------------- 5. Qualité
     p5.slicers([(annee, "Année", "Dropdown"), (region, "Région", "Dropdown")])

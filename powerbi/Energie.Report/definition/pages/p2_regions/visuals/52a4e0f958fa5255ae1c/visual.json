@@ -37,12 +37,12 @@
                       "Entity": "fait_energie_heure"
                     }
                   },
-                  "Property": "Consommation (GWh)"
+                  "Property": "Consommation (TWh)"
                 }
               },
-              "queryRef": "fait_energie_heure.Consommation (GWh)",
-              "nativeQueryRef": "Consommation (GWh)",
-              "displayName": "Consommation (GWh)"
+              "queryRef": "fait_energie_heure.Consommation (TWh)",
+              "nativeQueryRef": "Consommation (TWh)",
+              "displayName": "Consommation (TWh)"
             },
             {
               "field": {
@@ -52,12 +52,12 @@
                       "Entity": "fait_energie_heure"
                     }
                   },
-                  "Property": "Production (GWh)"
+                  "Property": "Production (TWh)"
                 }
               },
-              "queryRef": "fait_energie_heure.Production (GWh)",
-              "nativeQueryRef": "Production (GWh)",
-              "displayName": "Production (GWh)"
+              "queryRef": "fait_energie_heure.Production (TWh)",
+              "nativeQueryRef": "Production (TWh)",
+              "displayName": "Production (TWh)"
             },
             {
               "field": {
@@ -82,12 +82,12 @@
                       "Entity": "fait_energie_heure"
                     }
                   },
-                  "Property": "Solde des échanges (GWh)"
+                  "Property": "Solde des échanges (TWh)"
                 }
               },
-              "queryRef": "fait_energie_heure.Solde des échanges (GWh)",
-              "nativeQueryRef": "Solde des échanges (GWh)",
-              "displayName": "Échanges (GWh)"
+              "queryRef": "fait_energie_heure.Solde des échanges (TWh)",
+              "nativeQueryRef": "Solde des échanges (TWh)",
+              "displayName": "Échanges (TWh)"
             },
             {
               "field": {

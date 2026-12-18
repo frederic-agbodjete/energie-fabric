@@ -1,54 +1,54 @@
 table fait_energie_heure
 	lineageTag: 4fe88e82-7094-52f8-87cf-8b2df9a607a2
 
-	measure 'Consommation (GWh)' = DIVIDE ( SUM ( fait_energie_heure[consommation_mwh] ), 1000 )
-		formatString: #,0
+	measure 'Consommation (TWh)' = DIVIDE ( SUM ( fait_energie_heure[consommation_mwh] ), 1000000 )
+		formatString: #,0.0
 		displayFolder: Bilan
-		lineageTag: a2f856e9-9fbb-5cc8-a959-7d8e712339f6
+		lineageTag: fc7d5db7-ca3a-522e-9db8-c152234ae874
 
-	measure 'Production (GWh)' = DIVIDE ( SUM ( fait_energie_heure[production_mwh] ), 1000 )
-		formatString: #,0
+	measure 'Production (TWh)' = DIVIDE ( SUM ( fait_energie_heure[production_mwh] ), 1000000 )
+		formatString: #,0.0
 		displayFolder: Bilan
-		lineageTag: 354cf487-f0e7-562e-bcfd-90acf6c9ade0
+		lineageTag: a71e3af4-2315-5155-9125-4fcaaf026e66
 
-	measure 'Taux de couverture' = DIVIDE ( [Production (GWh)], [Consommation (GWh)] )
+	measure 'Taux de couverture' = DIVIDE ( [Production (TWh)], [Consommation (TWh)] )
 		formatString: 0%
 		displayFolder: Bilan
 		lineageTag: ef464b36-e2e1-5996-af82-7ad711ce3efc
 
-	measure 'Solde des échanges (GWh)' = DIVIDE ( SUM ( fait_energie_heure[echanges_mwh] ), 1000 )
-		formatString: +#,0;-#,0;0
+	measure 'Solde des échanges (TWh)' = DIVIDE ( SUM ( fait_energie_heure[echanges_mwh] ), 1000000 )
+		formatString: +#,0.0;-#,0.0;0
 		displayFolder: Échanges
-		lineageTag: c6d7fc4b-eda0-5df8-af87-9623e0ece78f
+		lineageTag: 79fc4975-7f3d-5824-a426-20fe5af7e63b
 
 	measure 'Profil régional' =
-			VAR s = [Solde des échanges (GWh)]
+			VAR s = [Solde des échanges (TWh)]
 			RETURN IF ( ISBLANK ( s ), BLANK (), IF ( s > 0, "Importatrice", "Exportatrice" ) )
 		displayFolder: Échanges
 		lineageTag: eef2dd89-db16-5f60-9215-7a965d562164
 
-	measure 'Consommation moyenne (MW)' = DIVIDE ( SUM ( fait_energie_heure[consommation_mwh] ), SUM ( fait_energie_heure[nb_demi_heures] ) * 0.5 ) * DISTINCTCOUNT ( fait_energie_heure[code_region] )
-		formatString: #,0
+	measure 'Puissance moyenne (GW)' = DIVIDE ( SUM ( fait_energie_heure[consommation_mwh] ), SUM ( fait_energie_heure[nb_demi_heures] ) * 0.5 ) * DISTINCTCOUNT ( fait_energie_heure[code_region] ) / 1000
+		formatString: #,0.0
 		displayFolder: Puissance
-		lineageTag: 9ba64054-0517-5bfb-8cd5-786dbb0f9c19
+		lineageTag: 9ed9276f-f4b4-59b6-9d14-331ff89db8b8
 
-	measure 'Pointe horaire (MW)' =
+	measure 'Pointe horaire (GW)' =
 			MAXX (
 			    SUMMARIZE ( fait_energie_heure, fait_energie_heure[date], fait_energie_heure[heure] ),
 			    CALCULATE ( SUM ( fait_energie_heure[consommation_mwh] ) )
-			)
-		formatString: #,0
+			) / 1000
+		formatString: #,0.0
 		displayFolder: Puissance
-		lineageTag: 69289a46-edb1-592f-94ba-d6f7cd979479
+		lineageTag: 88cca410-fb8a-543f-91a8-191b680fde7d
 
-	measure 'Consommation N-1 (GWh)' = CALCULATE ( [Consommation (GWh)], SAMEPERIODLASTYEAR ( dim_date[date] ) )
-		formatString: #,0
+	measure 'Consommation N-1 (TWh)' = CALCULATE ( [Consommation (TWh)], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: #,0.0
 		displayFolder: Bilan
-		lineageTag: 94984f97-f881-51a8-98db-de06abe469e9
+		lineageTag: 3eab398e-52cf-58e6-ab70-2902ae7ae009
 
 	measure 'Évolution vs N-1' =
-			VAR n1 = [Consommation N-1 (GWh)]
-			RETURN IF ( NOT ISBLANK ( n1 ), DIVIDE ( [Consommation (GWh)] - n1, n1 ) )
+			VAR n1 = [Consommation N-1 (TWh)]
+			RETURN IF ( HASONEVALUE ( dim_date[annee] ) && NOT ISBLANK ( n1 ), DIVIDE ( [Consommation (TWh)] - n1, n1 ) )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Bilan
 		lineageTag: da6f6fe1-9db6-5a5e-bab7-90cd01cc3051

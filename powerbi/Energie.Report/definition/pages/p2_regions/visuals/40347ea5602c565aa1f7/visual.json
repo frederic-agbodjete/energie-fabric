@@ -41,11 +41,11 @@
                       "Entity": "fait_energie_heure"
                     }
                   },
-                  "Property": "Solde des échanges (GWh)"
+                  "Property": "Solde des échanges (TWh)"
                 }
               },
-              "queryRef": "fait_energie_heure.Solde des échanges (GWh)",
-              "nativeQueryRef": "Solde des échanges (GWh)",
+              "queryRef": "fait_energie_heure.Solde des échanges (TWh)",
+              "nativeQueryRef": "Solde des échanges (TWh)",
               "displayName": "Solde"
             }
           ]
@@ -61,7 +61,7 @@
                     "Entity": "fait_energie_heure"
                   }
                 },
-                "Property": "Solde des échanges (GWh)"
+                "Property": "Solde des échanges (TWh)"
               }
             },
             "direction": "Descending"
@@ -114,6 +114,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
             }
           }
         }
@@ -134,7 +141,7 @@
             }
           },
           "selector": {
-            "metadata": "fait_energie_heure.Solde des échanges (GWh)"
+            "metadata": "fait_energie_heure.Solde des échanges (TWh)"
           }
         }
       ],
@@ -166,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Solde des échanges (GWh) : + importatrice, − exportatrice'"
+                  "Value": "'Solde des échanges (TWh) : + importatrice, − exportatrice'"
                 }
               }
             }
