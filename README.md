@@ -4,6 +4,8 @@ Pipeline de données complet sur **Microsoft Fabric**, alimenté chaque jour par
 
 > Données réelles et publiques : [ODRÉ / RTE, éCO2mix régional](https://odre.opendatasoft.com/explore/dataset/eco2mix-regional-cons-def/) (licence Etalab 2.0).
 
+![Page de synthèse du rapport Power BI](docs/captures/p1_synthese.png)
+
 ## Ce que montre le projet
 
 | Étape du cycle de vie | Ce qui est fait | Où |
@@ -42,6 +44,12 @@ Orchestration : 00_orchestration (bronze → silver → gold → recadrage du mo
 - **Renouvelables** : environ 23 % de la production sur la période, plus de 70 % en Bretagne ou en Bourgogne-Franche-Comté, mais sur de faibles volumes.
 - **Qualité** : la page dédiée révèle un **trou de deux mois** (septembre-octobre 2026) pour 10 régions, entre la fin de l'historique consolidé publié par RTE et le début du flux temps réel. Il est signalé, pas masqué.
 
+| Bilan par région | Mix de production |
+|---|---|
+| ![Bilan par région](docs/captures/p2_regions.png) | ![Mix de production](docs/captures/p3_mix.png) |
+| **Qualité des données** | **Tables du Lakehouse** |
+| ![Qualité des données](docs/captures/p5_qualite.png) | ![Tables du Lakehouse](docs/captures/lakehouse.png) |
+
 ## Choix techniques expliqués
 
 - **Pourquoi garder une zone bronze brute ?** Pour pouvoir tout recalculer si une règle de nettoyage change, sans rappeler l'API, et garder la trace de ce que la source a réellement envoyé.
@@ -72,6 +80,7 @@ notebooks_src/   code source des notebooks (Python, cellules « # %% »)
 notebooks/       mêmes notebooks au format .ipynb Fabric
 powerbi/         modèle sémantique (TMDL) et rapport (PBIR), générés par scripts/generer_powerbi.py
 deploiement/     scripts de déploiement, d'exécution et de planification (API REST Fabric)
+docs/captures/   captures d'écran du rapport et du Lakehouse dans Fabric
 CADRAGE.md       note de cadrage : questions métier, sources, problèmes de qualité, plan
 ```
 
