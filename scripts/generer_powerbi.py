@@ -425,8 +425,10 @@ def rapport():
     d, ps = {}, pages()
     j = lambda o: json.dumps(o, ensure_ascii=False, indent=2)
     d["definition.pbir"] = j({"version": "4.0", "datasetReference": {"byConnection": {
-        "connectionString": "Data Source=\"powerbi://api.powerbi.com/v1.0/myorg/{{WS_NAME}}\";initial catalog=sm_energie;"
-                            "integrated security=ClaimsToken;semanticmodelid={{MODEL_ID}}"}}})
+        "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/myorg/{{WS_NAME}};Initial Catalog=sm_energie;"
+                            "Integrated Security=ClaimsToken",
+        "pbiServiceModelId": None, "pbiModelVirtualServerName": "sobe_wowvirtualserver",
+        "pbiModelDatabaseName": "{{MODEL_ID}}", "name": "EntityDataSource", "connectionType": "pbiServiceXmlaStyleLive"}}})
     d["definition/version.json"] = j({"$schema": f"{SCH}versionMetadata/1.0.0/schema.json", "version": "2.0.0"})
     theme = "Energie_Nocturne.json"
     d[f"StaticResources/RegisteredResources/{theme}"] = j(THEME)

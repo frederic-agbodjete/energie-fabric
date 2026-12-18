@@ -2,7 +2,12 @@
   "version": "4.0",
   "datasetReference": {
     "byConnection": {
-      "connectionString": "Data Source=\"powerbi://api.powerbi.com/v1.0/myorg/{{WS_NAME}}\";initial catalog=sm_energie;integrated security=ClaimsToken;semanticmodelid={{MODEL_ID}}"
+      "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/myorg/{{WS_NAME}};Initial Catalog=sm_energie;Integrated Security=ClaimsToken",
+      "pbiServiceModelId": null,
+      "pbiModelVirtualServerName": "sobe_wowvirtualserver",
+      "pbiModelDatabaseName": "{{MODEL_ID}}",
+      "name": "EntityDataSource",
+      "connectionType": "pbiServiceXmlaStyleLive"
     }
   }
 }
